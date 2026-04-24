@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
@@ -11,6 +12,8 @@ DATA_DIR = ROOT_DIR / "data"
 CLEAN_PATH = DATA_DIR / "train_cleaned.csv"
 FEATURES_PATH = DATA_DIR / "train_features.csv"
 SUMMARY_PATH = DATA_DIR / "feature_engineering_summary.md"
+AGE_PLOT_PATH = DATA_DIR / "age_transform_comparison.png"
+FARE_PLOT_PATH = DATA_DIR / "fare_transform_comparison.png"
 
 TITLE_MAP = {
     "Mlle": "Miss",
@@ -77,6 +80,28 @@ def main() -> None:
     df["FareLog"] = np.log1p(df["Fare"])
     df["AgeLog"] = np.log1p(df["Age"])
 
+    plt.figure(figsize=(10, 4))
+    plt.subplot(1, 2, 1)
+    plt.hist(df["Age"], bins=20)
+    plt.title("Age (Original)")
+    plt.subplot(1, 2, 2)
+    plt.hist(df["AgeLog"], bins=20)
+    plt.title("AgeLog (log1p)")
+    plt.tight_layout()
+    plt.savefig(AGE_PLOT_PATH, dpi=150)
+    plt.close()
+
+    plt.figure(figsize=(10, 4))
+    plt.subplot(1, 2, 1)
+    plt.hist(df["Fare"], bins=20)
+    plt.title("Fare (Original)")
+    plt.subplot(1, 2, 2)
+    plt.hist(df["FareLog"], bins=20)
+    plt.title("FareLog (log1p)")
+    plt.tight_layout()
+    plt.savefig(FARE_PLOT_PATH, dpi=150)
+    plt.close()
+
     # Ordinal handling for Pclass.
     pclass_map = {1: 3, 2: 2, 3: 1}
     df["PclassOrdinal"] = df["Pclass"].map(pclass_map).fillna(0).astype(int)
@@ -123,6 +148,7 @@ def main() -> None:
         "- Log transformed Fare -> FareLog",
         "- Log transformed Age -> AgeLog",
         "- Standard-scaled numerical columns with *_scaled outputs",
+        "- Saved transformation visualizations: age_transform_comparison.png, fare_transform_comparison.png",
         "",
         f"Final row count: {len(encoded_df)}",
         f"Final column count: {len(encoded_df.columns)}",
