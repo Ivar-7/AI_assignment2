@@ -1,0 +1,15 @@
+SibSp
+Parch
+CabinMissing
+FareLog
+AgeLog
+Sex_female
+Embarked_Q
+Title_Master
+Title_Mr
+Title_Mrs
+Deck_D
+Deck_E
+Deck_G
+AgeTitleInteraction_Adult_Mr
+AgeTitleInteraction_Teen_Mr

@@ -37,9 +37,22 @@ python scripts/feature_engineering.py
 python scripts/feature_selection.py
 ```
 
+## Notebook
+- Open `notebooks/Titanic_Feature_Engineering.ipynb` for exploratory analysis and markdown explanations.
+- The notebook references generated files in `data/` after running scripts.
+
+## Key Observations
+- Cleaning stage handled missing values with indicators and removed inconsistencies without dropping rows.
+- Outlier capping stabilized `Age` and `Fare` distributions before modeling.
+- Engineered dataset has 712 rows and 61 columns after encoding and transformations.
+- Correlation filtering removed 14 redundant features at threshold 0.95.
+- Top feature signals include `Title_Mr`, `Sex_female`, `FarePerPerson`, `Fare`, and `Age`-based terms.
+
 ## Key Outputs
 - `data/train_cleaned.csv`
 - `data/train_features.csv`
 - `data/selected_features.csv`
 - `data/feature_importance.csv`
 - `data/feature_selection_summary.md`
+- `data/age_transform_comparison.png`
+- `data/fare_transform_comparison.png`
